@@ -1,4 +1,4 @@
-import { api } from '../services/api'
+import { api } from '../src/services/api'
 
 export const getPosts = async () => {
     const {data} = await api.get('/posts'); 
@@ -10,10 +10,10 @@ export const getPosts = async () => {
     return []
 }
 
-export const getPostBySlug = async (id) => {
+export const getPostById = async (id) => {
+    const { data } = await api.get('/posts', {
+        params: { id: `eq.${id}`, limit: 1 },
+    });
 
-    //TODO: BUSCAR UM POST EM ESPECIFICO.
-    //const {data} = await api.get(`/post?id=eq.${id}`)
-
-    return {}
-}
+    return data[0] ?? null;
+};
